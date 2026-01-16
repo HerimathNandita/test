@@ -60,3 +60,94 @@
         button {
             width: 100%;
             padding: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, #7c3aed, #2563eb);
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #c7d2fe;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .step {
+            background: rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .step h3 {
+            margin-bottom: 8px;
+            color: #a5b4fc;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🎬 AI Video Editor</h1>
+        <p>Upload script and video clips — AI edits your movie automatically</p>
+    </header>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="card">
+            <h2>📄 Upload Script</h2>
+            <input type="file" name="script" accept=".txt,.fountain" required>
+        </div>
+
+        <div class="card">
+            <h2>🎞️ Upload Video Scenes</h2>
+            <input type="file" name="videos" accept="video/*" multiple required>
+        </div>
+
+        <button type="submit">Process & Generate Video</button>
+    </form>
+
+    <div class="steps">
+        <div class="step">
+            <h3>1. Script</h3>
+            <p>Upload movie screenplay</p>
+        </div>
+        <div class="step">
+            <h3>2. Scenes</h3>
+            <p>Upload raw video clips</p>
+        </div>
+        <div class="step">
+            <h3>3. AI Edit</h3>
+            <p>Automatic editing & output</p>
+        </div>
+    </div>
+
+    <footer>
+        © AI Movie Editing System | College Project
+    </footer>
+
+</div>
+
+</body>
+</html>
